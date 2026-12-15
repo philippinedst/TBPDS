@@ -1,0 +1,166 @@
+TBPDS — TABLEAU BLANC POUR TABLETTE
+===================================
+
+Version 2 (décembre 2026).
+
+Ce dossier contient toute l'application. Elle ne dépend d'aucun service :
+une fois installée sur la tablette, elle fonctionne sans internet, et tes
+tableaux, notes et documents restent uniquement sur l'appareil.
+Elle fonctionne sur tablette Apple (iPad), sur tablette Android, et sur
+ordinateur.
+
+
+1. METTRE L'APP EN LIGNE (une seule fois, gratuit, depuis la tablette)
+---------------------------------------------------------------------
+
+a) Décompresse le fichier .zip (le toucher dans l'app Fichiers ou dans le
+   gestionnaire de fichiers de la tablette).
+b) Va sur github.com et crée un compte gratuit (si tu n'en as pas).
+c) Touche « + » puis « New repository ».
+   - Nom : par exemple  tbpds
+   - Coche « Public » (obligatoire pour l'hébergement gratuit ;
+     seul le programme est public, jamais tes données).
+   - Touche « Create repository ».
+d) Touche « uploading an existing file », puis choisis TOUS les fichiers du
+   dossier (sélection multiple). Touche « Commit changes ».
+e) Va dans « Settings » › « Pages ».
+   - Source : « Deploy from a branch »
+   - Branch : « main », dossier « / (root) », puis « Save ».
+f) Après une à deux minutes, l'adresse de ton app s'affiche en haut de la page :
+   https://TON-NOM.github.io/tbpds/
+
+
+2. L'INSTALLER SUR LA TABLETTE (ou l'ordinateur)
+------------------------------
+
+a) Ouvre cette adresse dans le navigateur de la tablette.
+b) Ajoute l'app à l'écran d'accueil :
+   - Tablette Apple : bouton Partager, puis « Sur l'écran d'accueil ».
+   - Tablette Android (Chrome) : menu « ⋮ », puis « Installer l'application »
+     ou « Ajouter à l'écran d'accueil ».
+c) Ouvre toujours l'app depuis cette icône (et non depuis un onglet du
+   navigateur) : c'est là que tes tableaux sont enregistrés.
+
+Après la première ouverture, l'app marche sans internet.
+
+
+3. TES DONNÉES
+--------------
+
+- Tout est enregistré dans l'appareil, dans la mémoire de l'app.
+- Rien n'est envoyé sur internet, ni à GitHub, ni à personne.
+- Chaque navigateur et chaque façon d'ouvrir l'app a sa propre mémoire.
+- ATTENTION : supprimer l'app de l'écran d'accueil (tablette Apple), ou
+  effacer les données du navigateur, efface aussi tes tableaux.
+
+Un tableau = un fichier (nouveau en v2) :
+  menu « ··· » › « Enregistrer ce tableau dans un fichier ».
+  Tu obtiens par exemple « Maths.tableau », avec ses documents et photos.
+  Range-le où tu veux (drive, clé USB...). Sur un autre appareil :
+  menu « ··· » ou ☰ › « Ouvrir un fichier ». Si le tableau existe déjà,
+  l'app compare les dates et te propose Remplacer / Ouvrir comme copie /
+  Annuler (« Annuler » juste après un remplacement rend l'ancienne version).
+  Sur ordinateur avec Chrome ou Edge, le bouton « Enregistrer » (Ctrl+S)
+  réécrit directement le même fichier.
+
+Sauvegarde complète (à faire régulièrement, par exemple chaque semaine ;
+l'app te le rappelle au bout de 7 jours) :
+  menu « ··· » › « Sauvegarder tout dans un fichier ».
+  - Tablette Apple : « Enregistrer dans Fichiers », puis choisis l'endroit.
+  - Android et ordinateur : le fichier arrive dans « Téléchargements ».
+
+Restauration : menu « ··· » › « Restaurer une sauvegarde » › choisis le
+fichier (les sauvegardes de la v1 se lisent aussi).
+
+
+4. LES GESTES
+-------------
+
+Tablette : le stylet écrit ; un doigt fait glisser la page ; deux doigts
+zooment. La main posée sur l'écran est ignorée (rejet de la paume).
+Ordinateur : molette = zoom autour du curseur ; clic du milieu maintenu
+(ou barre d'espace) = se déplacer ; Maj + molette = défilement horizontal.
+Trace un trait, un rectangle, un cercle, une flèche ou une barre de
+fraction, puis garde le stylet immobile une demi-seconde : la forme se
+redresse (désactivable dans « ··· »).
+Raccourcis clavier : P stylo, S surligneur, E gomme, D trait/flèche,
+T texte, N post-it, L lasso, H main, R règle, Ctrl+Z/Y, Ctrl+C/X/V,
+Ctrl+S enregistrer, Ctrl+O ouvrir.
+
+
+5. METTRE À JOUR L'APP
+----------------------
+
+Remplace les fichiers modifiés dans ton dépôt GitHub (« Add file » ›
+« Upload files »). Dans sw.js, la ligne  VERSION = 'tbpds-v3'  doit changer
+à chaque mise à jour (par exemple en 'tbpds-v4'), sinon la tablette garde
+l'ancienne version.
+Pour la v2 : remplace index.html, sw.js et LISEZ-MOI.txt.
+Ouvre ensuite l'app une fois avec internet, ferme-la complètement, rouvre-la.
+Tes tableaux ne sont pas touchés par une mise à jour, tant que l'adresse
+de l'app reste la même.
+
+Pour faire modifier l'app par quelqu'un (ou par une IA), donne-lui ce dossier
+et le cahier des charges : tout ce qu'il faut savoir y est.
+
+
+6. FORMATS DE FICHIERS
+----------------------
+
+Les identifiants techniques internes ("app": "tableau-blanc", base
+IndexedDB « tableau-blanc ») gardent leur ancien nom pour rester compatibles.
+Ne pas les renommer.
+
+a) Fichier d'un tableau : « Nom.tableau » (texte JSON)
+
+{
+  "app": "tableau-blanc", "type": "tableau", "v": 1,
+  "savedAt": "2026-12-15T10:00:00.000Z",
+  "board": { "id": "...", "name": "Maths", "t": 1765700000000,
+             "modified": 1765790000000, "bg": "seyes", "paper": "creme",
+             "col": "#1f5eff", "tags": ["Maths","S1"],
+             "marks": [ { "id": "...", "n": "Chapitre 2", "x": 0, "y": 0, "s": 0.5 } ] },
+  "items": [ ... ],
+  "files": [ { "id": "...", "name": "cours.pdf", "type": "application/pdf",
+               "size": 12345, "t": 1765700000000, "data": "<base64>" } ]
+}
+
+b) Sauvegarde complète : « TBPDS sauvegarde AAAA-MM-JJ.json »
+
+{
+  "app": "tableau-blanc", "v": 2, "date": "...",
+  "boards": [ fiches de tableau comme "board" ci-dessus ],
+  "chunks": [ { "id": "...", "b": "<id du tableau>", "items": [ ... ] } ],
+  "files":  [ comme ci-dessus ]
+}
+(La v1 écrivait "v": 1 ; ces fichiers restent lisibles.)
+
+Seuls id, name et t sont obligatoires dans une fiche de tableau ; tous les
+autres champs sont facultatifs (absents dans les données de la v1).
+
+c) Les éléments (« items »). Chacun a un "id", un type "k", un ordre
+d'affichage "z" (plus grand = dessus) et une couleur "c". Coordonnées en
+unités du tableau (infini, l'origine 0,0 est arbitraire).
+
+  k = "p"  trait de stylo        { c, w: épaisseur,
+                                   p: [x1, y1, pression1, x2, y2, pression2, ...],
+                                   q: 1 facultatif = trait droit (formes, règle,
+                                   flèches : segments droits, sans lissage) }
+                                   pression de 0 à 100 (50 = normal)
+  k = "h"  trait de surligneur   même format que "p", dessiné transparent
+  k = "t"  texte tapé            { x, y (coin haut gauche), s: taille, c, tx: texte,
+                                   pb: "#rrggbb" facultatif = post-it de cette couleur }
+  k = "l"  lien internet         { x, y, s: échelle, u: adresse, n: titre }
+  k = "f"  document              { x, y, s: échelle, f: id du fichier, n: nom,
+                                   m: type MIME, sz: taille en octets }
+  k = "i"  photo                 { x, y, w: largeur, h: hauteur, f: id du fichier, n: nom,
+                                   sf + pg facultatifs = page "pg" du PDF "sf"
+                                   posée sur le tableau pour être annotée }
+
+Couleur c : "ink" (noir, ou blanc en mode sombre) ou "#rrggbb".
+Une carte de lien ou de document mesure 260 x 64 fois son échelle s.
+Le contenu des documents et photos est dans "files", relié par "f".
+
+
+Bibliothèques incluses : PDF.js (Mozilla, licence Apache 2.0),
+police Figtree (licence SIL Open Font) — voir les fichiers LICENCE-*.
