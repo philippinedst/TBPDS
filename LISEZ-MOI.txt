@@ -53,24 +53,31 @@ Après la première ouverture, l'app marche sans internet.
 - ATTENTION : supprimer l'app de l'écran d'accueil (tablette Apple), ou
   effacer les données du navigateur, efface aussi tes tableaux.
 
-Un tableau = un fichier (nouveau en v2) :
-  menu « ··· » › « Enregistrer ce tableau dans un fichier ».
-  Tu obtiens par exemple « Maths.tableau », avec ses documents et photos.
-  Range-le où tu veux (drive, clé USB...). Sur un autre appareil :
-  menu « ··· » ou ☰ › « Ouvrir un fichier ». Si le tableau existe déjà,
-  l'app compare les dates et te propose Remplacer / Ouvrir comme copie /
-  Annuler (« Annuler » juste après un remplacement rend l'ancienne version).
-  Sur ordinateur avec Chrome ou Edge, le bouton « Enregistrer » (Ctrl+S)
-  réécrit directement le même fichier.
+Classeurs (nouveau en v2.6) : un classeur regroupe plusieurs tableaux
+(ex. « Politique » : Droite, Gauche ; « Cuisine » : Cassoulet, Tartiflette).
+  Un seul classeur est ouvert à la fois ; « Mes tableaux » (☰) ne montre
+  que les siens. Changer : ☰ › cadre « Classeur » › « Changer › », ou
+  Préférences › « Changer de classeur ». Tous les classeurs restent gardés dans
+  l'app : changer de classeur ne fait rien perdre.
+  Enregistrer : Préférences ou ☰ › « Enregistrer une sauvegarde ».
+  Tu obtiens « Politique.classeur », avec seulement ce classeur (tableaux,
+  documents, photos, annotations). Tablette Apple : « Enregistrer dans
+  Fichiers ». Ordinateur Chrome/Edge : ensuite « Enregistrer » (Ctrl+S)
+  réécrit le même fichier. En bas à gauche : « Fichier à jour » ou
+  « Modifs non enregistrées dans le fichier ». Si tu changes de classeur
+  alors que son fichier n'est pas à jour, l'app propose de l'enregistrer.
+  Rappel au bout de 7 jours sans enregistrement du classeur ouvert.
+  Ouvrir : « Ouvrir une sauvegarde » › choisis le .classeur. S'il est déjà
+  dans l'app, elle compare les dates : Remplacer / Ouvrir comme copie /
+  Annuler. Les tableaux d'avant la v2.6 sont dans « Mon classeur ».
 
-Sauvegarde complète (à faire régulièrement, par exemple chaque semaine ;
-l'app te le rappelle au bout de 7 jours) :
-  menu « ··· » › « Sauvegarder tout dans un fichier ».
-  - Tablette Apple : « Enregistrer dans Fichiers », puis choisis l'endroit.
-  - Android et ordinateur : le fichier arrive dans « Téléchargements ».
-
-Restauration : menu « ··· » › « Restaurer une sauvegarde » › choisis le
-fichier (les sauvegardes de la v1 se lisent aussi).
+En résumé, deux boutons (Préférences, ou ☰) :
+  « Enregistrer une sauvegarde » : enregistre le classeur ouvert dans son
+    fichier .classeur (tablette Apple : « Enregistrer dans Fichiers »).
+  « Ouvrir une sauvegarde » : ouvre un .classeur, un ancien fichier
+    .tableau (ajouté au classeur ouvert) ou une ancienne sauvegarde
+    complète (.json). Une photo ou un PDF choisi ainsi est ajouté au
+    tableau en cours.
 
 
 4. LES GESTES
@@ -78,12 +85,25 @@ fichier (les sauvegardes de la v1 se lisent aussi).
 
 Tablette : le stylet écrit ; un doigt fait glisser la page ; deux doigts
 zooment. La main posée sur l'écran est ignorée (rejet de la paume).
+Joysticks (tablette, réglable dans les Préférences (roue dentée)) : en bas à gauche, le rond
+fait voyager dans le tableau, la barre verticale zoome (+ en haut). Fais glisser la petite poignée
+au-dessus d'un joystick pour le placer où tu veux (double-touche sur la
+poignée : il revient à sa place).
+Écriture lissée : les petits tremblements du trait sont gommés
+(toujours actif).
+Documents (PDF…) : ils s'affichent en petite pastille (trombone + nom).
+Toucher la pastille l'ouvre ; la faire glisser (stylet ou doigt) la
+déplace ; ensuite A− / A+ la rend plus petite ou plus grande.
+Renommer : partout, c'est le bouton crayon. Signets (liste des signets),
+tableaux (liste des tableaux), documents et liens (toucher la pastille ›
+« Renommer », ou dans Sources), étiquettes (choisis l'étiquette dans la
+liste des tableaux › « Renommer »).
 Ordinateur : molette = zoom autour du curseur ; clic du milieu maintenu
 (ou barre d'espace) = se déplacer ; Maj + molette = défilement horizontal.
 Trace un trait, un rectangle, un cercle, une flèche ou une barre de
 fraction, puis garde le stylet immobile une demi-seconde : la forme se
-redresse (désactivable dans « ··· »).
-Raccourcis clavier : P stylo, S surligneur, E gomme, D trait/flèche,
+redresse (désactivable dans les Préférences (roue dentée)).
+Raccourcis clavier : P stylo, S surligneur, E gomme,
 T texte, N post-it, L lasso, H main, R règle, Ctrl+Z/Y, Ctrl+C/X/V,
 Ctrl+S enregistrer, Ctrl+O ouvrir.
 
@@ -92,10 +112,16 @@ Ctrl+S enregistrer, Ctrl+O ouvrir.
 ----------------------
 
 Remplace les fichiers modifiés dans ton dépôt GitHub (« Add file » ›
-« Upload files »). Dans sw.js, la ligne  VERSION = 'tbpds-v3'  doit changer
-à chaque mise à jour (par exemple en 'tbpds-v4'), sinon la tablette garde
+« Upload files »). Dans sw.js, la ligne  VERSION = 'tbpds-v10'  doit changer
+à chaque mise à jour (par exemple en 'tbpds-v11'), sinon la tablette garde
 l'ancienne version.
-Pour la v2 : remplace index.html, sw.js et LISEZ-MOI.txt.
+Pour la v2.7 : remplace index.html, sw.js et LISEZ-MOI.txt.
+Version utilisée : les Préférences (roue dentée), tout en bas (« Version 2.7 »).
+À chaque nouvelle version, la liste des nouveautés est complétée
+(section 6 ci-dessous, et dans l'app en touchant le numéro de version).
+Vérifier le hors-ligne : les Préférences (roue dentée), en bas : « ✓ Prête à fonctionner
+sans internet ». Ouvre toujours l'app depuis son icône ou avec l'adresse
+qui finit par « / » (…/TBPDS/).
 Ouvre ensuite l'app une fois avec internet, ferme-la complètement, rouvre-la.
 Tes tableaux ne sont pas touchés par une mise à jour, tant que l'adresse
 de l'app reste la même.
@@ -104,7 +130,83 @@ Pour faire modifier l'app par quelqu'un (ou par une IA), donne-lui ce dossier
 et le cahier des charges : tout ce qu'il faut savoir y est.
 
 
-6. FORMATS DE FICHIERS
+6. NOUVEAUTÉS, VERSION PAR VERSION
+-----------------------------------
+(aussi dans l'app : Préférences (roue dentée) › touche le numéro de version, tout en bas)
+
+Version 2.7 (16/12/2026)
+  - Écriture : l'app n'enregistre plus quand tu lèves le stylet. Elle attend une vraie pause (environ 2 secondes sans écrire), et la liste des tableaux n'est plus redessinée à chaque trait.
+  - Zoom à deux doigts plus fluide : pendant le geste, la page suit tes doigts, puis elle est redessinée nette dès que tu t'arrêtes. Si tu lèves un doigt, l'autre continue à déplacer la page.
+  - Le joystick pour se déplacer est 30 % plus grand. Il est très lent près du centre, pour être précise, et toujours très rapide au bord.
+  - L'outil flèche est retiré.
+  - Texte et post-it : un toucher au doigt ouvre aussi la zone de texte, et le clavier ne se referme plus tout de suite.
+  - Taille des documents et des photos : touche-les, puis − ou +. Tu peux aussi les sélectionner au lasso, puis A− / A+.
+  - Sources : le bouton ↗ ouvre directement le document, sans t'emmener à sa place sur le tableau.
+  - Le bouton ··· devient une roue dentée « Préférences ».
+  - Sauvegardes simplifiées : « Enregistrer une sauvegarde » (le classeur ouvert) et « Ouvrir une sauvegarde » (un classeur, un tableau ou une ancienne sauvegarde complète). Les anciens boutons en double ont disparu.
+  - L'export d'une zone en PNG ou en PDF garde le fond (points, lignes, grille, Seyès) et la couleur du papier.
+  - L'écriture est toujours lissée et l'aide aux formules toujours active : les deux réglages ont disparu.
+  - Correction : en bas des Préférences, la ligne « Version » ne disparaît plus quand tu fais défiler.
+
+Version 2.6 (15/12/2026)
+  - Classeurs : un classeur regroupe plusieurs tableaux (par exemple Politique avec Droite et Gauche, Cuisine avec Cassoulet et Tartiflette). Un seul classeur est ouvert à la fois, et « Mes tableaux » ne montre que ses tableaux.
+  - Changer de classeur : touche le menu en haut à gauche, puis le cadre « Classeur » (« Changer › »), et choisis le classeur. Ou bien ··· › « Changer de classeur ». Tu peux aussi y créer un nouveau classeur, ouvrir un fichier .classeur, renommer un classeur ou le retirer de l'app.
+  - Tu ne perds rien en changeant de classeur : tout reste gardé dans l'app. Si le fichier du classeur n'est pas à jour, l'app te propose de l'enregistrer d'abord (Enregistrer ou Plus tard).
+  - « Enregistrer le classeur dans un fichier » crée un fichier .classeur qui contient seulement ce classeur (ses tableaux, documents et annotations). Sur ordinateur (Chrome, Edge), « Enregistrer » ou Ctrl+S réécrit ensuite le même fichier.
+  - En bas à gauche, « Fichier à jour » ou « Modifs non enregistrées dans le fichier » indique si le fichier du classeur est à jour.
+  - Le rappel de sauvegarde concerne le classeur ouvert.
+  - Tes tableaux d'avant sont rangés dans « Mon classeur ». Un fichier .tableau s'ouvre dans le classeur ouvert, et la sauvegarde complète (··· › « Sauvegarder tous les classeurs ») marche toujours.
+
+Version 2.5 (15/12/2026)
+  - Tout se renomme avec le même bouton crayon : signets, tableaux, documents, liens et étiquettes.
+  - Documents et liens : toucher la pastille › « Renommer ». Aussi possible depuis Sources, même pour un document d'un autre tableau.
+  - Étiquettes : choisis l'étiquette dans « Mes tableaux » › « Renommer » (elle change sur tous les tableaux).
+  - Nouvelle page « Nouveautés » : touche le numéro de version en bas du menu « ··· ».
+  - PDF : « Annoter » permet maintenant d'écrire directement sur les pages, dans le PDF ouvert (stylo, surligneur, gomme, annuler). Les annotations restent avec le PDF et réapparaissent quand tu le rouvres. Plus aucune page n'est posée en grand sur le tableau.
+  - Les annotations sont gardées dans les fichiers .tableau et dans la sauvegarde complète.
+  - « Ouvrir un fichier » accepte aussi une photo ou un PDF : il est ajouté au tableau en cours (avant, l'app disait « pas un tableau lisible »).
+  - Un renommage se défait avec Annuler.
+
+Version 2.4 (15/12/2026)
+  - L'écriture ne se bloque plus quand tu lèves le stylet : l'app enregistre seulement pendant tes pauses.
+  - Les traits enchaînés restent fluides, même sur un très grand tableau.
+  - Écriture lissée : les petits tremblements sont gommés, le trait reste à main levée (réglage « Lisser l'écriture » dans « ··· »).
+  - Les documents (PDF…) s'affichent en petite pastille : trombone + nom.
+  - Une pastille se déplace en la faisant glisser (stylet ou doigt) ; A− / A+ change sa taille.
+
+Version 2.3 (15/12/2026)
+  - Le numéro de version s'affiche en bas du menu « ··· ».
+
+Version 2.2 (15/12/2026)
+  - Les joysticks se déplacent : fais glisser la poignée au-dessus de chacun. La place est mémorisée.
+  - Double-touche sur la poignée : le joystick revient à sa place.
+
+Version 2.1 (15/12/2026)
+  - Deux joysticks sur tablette : un pour se déplacer, un pour zoomer (masquables dans « ··· »).
+  - Zoom à deux doigts plus fiable (le stylet qui survole l'écran ne bloque plus les doigts).
+  - L'app fonctionne sans internet sur iPad ; « ··· » indique « Prête à fonctionner sans internet ».
+
+Version 2 (15/12/2026)
+  - Un fichier .tableau par tableau : enregistrer, ouvrir, et comparaison des dates avant de remplacer.
+  - Nouveaux outils : roue des couleurs, 3 stylos favoris, gomme partielle, règle, trait droit et flèches, post-it, taille du texte.
+  - Formes redressées si tu gardes le stylet immobile à la fin du trait (trait, rectangle, cercle, flèche, fraction).
+  - Fond au choix par tableau (uni, points, lignes, grille, Seyès) et couleur du papier.
+  - Navigation : carte du tableau, signets, molette et clic du milieu sur ordinateur, rejet de la paume.
+  - Documents : annotation des PDF, page Sources, export d'une zone en PDF ou en image.
+  - Organisation : étiquettes et couleurs de tableaux, rappel de sauvegarde, minuteur Pomodoro.
+  - Copier-coller entre tableaux. Les données de la v1 sont gardées telles quelles.
+
+Version 1.1 (14/12/2026)
+  - L'app s'appelle TBPDS (icône, titre, fichiers de sauvegarde).
+  - Sur Android et ordinateur, les fichiers s'enregistrent par téléchargement.
+
+Version 1 (14/12/2026)
+  - Première version : tableau infini, stylo, surligneur, gomme, texte, lasso.
+  - Plusieurs tableaux, documents et photos de la tablette, visionneuse PDF, liens, recherche.
+  - Sauvegarde complète et restauration, fonctionne sans internet, hébergée sur GitHub Pages.
+
+
+7. FORMATS DE FICHIERS
 ----------------------
 
 Les identifiants techniques internes ("app": "tableau-blanc", base
@@ -138,6 +240,17 @@ b) Sauvegarde complète : « TBPDS sauvegarde AAAA-MM-JJ.json »
 Seuls id, name et t sont obligatoires dans une fiche de tableau ; tous les
 autres champs sont facultatifs (absents dans les données de la v1).
 
+b2) Fichier .classeur (un classeur et ses tableaux, depuis la v2.6) :
+{
+  "app": "tableau-blanc", "type": "classeur", "v": 1, "savedAt": "...",
+  "classeur": { "id": "...", "name": "Politique", "t": ..., "modified": ... },
+  "boards": [ { "board": { fiche du tableau, sans "cl" }, "items": [ ... ] } ],
+  "files":  [ comme dans un .tableau (avec "ann" pour les annotations) ]
+}
+Dans l'app, chaque fiche de tableau porte "cl" = id de son classeur
+(absent = « Mon classeur »). La liste des classeurs est dans localStorage
+(clé tb:cls) et recopiée dans la sauvegarde complète ("classeurs").
+
 c) Les éléments (« items »). Chacun a un "id", un type "k", un ordre
 d'affichage "z" (plus grand = dessus) et une couleur "c". Coordonnées en
 unités du tableau (infini, l'origine 0,0 est arbitraire).
@@ -155,11 +268,15 @@ unités du tableau (infini, l'origine 0,0 est arbitraire).
                                    m: type MIME, sz: taille en octets }
   k = "i"  photo                 { x, y, w: largeur, h: hauteur, f: id du fichier, n: nom,
                                    sf + pg facultatifs = page "pg" du PDF "sf"
-                                   posée sur le tableau pour être annotée }
+                                   (ancienne annotation des v2 à v2.4) }
 
 Couleur c : "ink" (noir, ou blanc en mode sombre) ou "#rrggbb".
-Une carte de lien ou de document mesure 260 x 64 fois son échelle s.
+Une carte de lien mesure 260 x 64 fois son échelle s ; un document
+s'affiche en pastille de 34 x s de haut (largeur selon le nom).
 Le contenu des documents et photos est dans "files", relié par "f".
+Annotations d'un PDF (depuis la v2.5) : champ facultatif "ann" de sa fiche
+dans "files" : { "1": [ traits de la page 1 ], "2": [...] }, chaque trait
+{ k: "p" ou "h", c, w, p: [x, y, pression, ...] } avec une page large de 1000.
 
 
 Bibliothèques incluses : PDF.js (Mozilla, licence Apache 2.0),
